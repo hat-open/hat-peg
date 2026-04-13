@@ -1,11 +1,11 @@
 [project]
 name = "hat-peg"
-version = "0.5.10"
+version = "0.5.11"
 description = "Hat PEG parser"
 readme = "README.rst"
 requires-python = ">=3.10"
 license = {text = "Apache-2.0"}
-dependencies = ["hat-util ~=0.6.16"]
+dependencies = ["hat-util ~=0.6.22"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: Apache Software License"
@@ -16,11 +16,16 @@ Homepage = "http://hat-open.com"
 Repository = "https://github.com/hat-open/hat-peg.git"
 Documentation = "http://hat-peg.hat-open.com"
 
-[project.optional-dependencies]
-dev = ["hat-doit ~=0.15.18"]
+[dependency-groups]
+run = ["hat-util ~=0.6.22"]
+build = ["hat-doit ~=0.16.4"]
+dev = [
+    {include-group = "run"},
+    {include-group = "build"},
+]
 
 [build-system]
-requires = ["hat-doit ~=0.15.18"]
+requires = ["hat-doit ~=0.16.4"]
 build-backend = "hat.doit.pep517"
 
 [tool.pytest.ini_options]
