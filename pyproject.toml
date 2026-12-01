@@ -1,22 +1,21 @@
 [project]
 name = "hat-peg"
-version = "0.5.12"
+version = "0.5.13"
 description = "Hat PEG parser"
 readme = "README.rst"
 requires-python = ">=3.10"
 license = "Apache-2.0"
-dependencies = ["hat-util ~=0.6.25"]
 classifiers = [
     "Programming Language :: Python :: 3"
 ]
 
 [project.urls]
-Homepage = "http://hat-open.com"
+Homepage = "https://hat-open.com"
 Repository = "https://github.com/hat-open/hat-peg.git"
-Documentation = "http://hat-peg.hat-open.com"
+Documentation = "https://hat-peg.hat-open.com"
 
 [dependency-groups]
-run = ["hat-util ~=0.6.25"]
+run = []
 build = ["hat-doit ~=0.17.1"]
 dev = [
     {include-group = "run"},

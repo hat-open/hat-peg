@@ -47,7 +47,7 @@ Supported PEG grammar is defined by PEG grammar::
     DOT        <- '.' Spacing
 
     Spacing    <- (Space / Comment)*
-    Comment    <- '#' (!EndOfLine .)* EndOfLine
+    Comment    <- '#' (!EndOfLine .)* (EndOfLine / EndOfFile)
     Space      <- ' ' / '\t' / EndOfLine
     EndOfLine  <- '\r\n' / '\n' / '\r'
     EndOfFile  <- !.
@@ -58,34 +58,27 @@ is used for constructing parse tree based on input string data::
 
     class Node(typing.NamedTuple):
         name: str
-        value: typing.List[typing.Union['Node', str]]
+        value: list[typing.Union['Node', str]]
 
     class Grammar:
 
         def __init__(self,
-                     definitions: typing.Union[str,
-                                               typing.Dict[str, Expression]],
-                     starting: str): ...
-
-        @property
-        def definitions(self) -> typing.Dict[str, Expression]: ...
-
-        @property
-        def starting(self) -> str: ...
+                     grammar: str,
+                     starting: str | None = None): ...
 
         def parse(self,
                   data: str,
-                  debug_cb: typing.Optional[DebugCb] = None
+                  debug_cb: DebugCb | None = None
                   ) -> Node: ...
 
 `hat.peg.walk_ast` is utility function providing simple depth-first
 abstract syntax tree parser::
 
-    Action = typing.Callable[[Node, typing.List], typing.Any]
+    Action = typing.Callable[[Node, list], typing.Any]
 
     def walk_ast(node: Node,
-                 actions: typing.Dict[str, Action],
-                 default_action: typing.Optional[Action] = None
+                 actions: dict[str, Action],
+                 default_action: Action | None = None
                  ) -> typing.Any: ...
 
 Example usage::
